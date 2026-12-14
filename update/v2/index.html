@@ -19,8 +19,8 @@
             --bg-body: #f8fafc;
             --bg-card: #ffffff;
             --border-color: #e2e8f0;
-            --code-bg: #2d3748;
-            --code-text: #edf2f7;
+            --code-bg: #f8fafc;
+            --code-text: #0f172a;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -102,47 +102,142 @@
 
         .code-block {
             margin-top: 16px;
-            background: var(--code-bg);
-            border-radius: 10px;
+            background: #ffffff;
+            border-radius: 12px;
             overflow: hidden;
-            border: 1px solid #4a5568;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
         }
+
+        .attachment-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .attachment-card {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            width: 100%;
+            padding: 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            background: #ffffff;
+        }
+
+        .attachment-thumbnail {
+            display: flex;
+            flex: 0 0 56px;
+            align-items: center;
+            justify-content: center;
+            width: 56px;
+            height: 56px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            border-radius: 9px;
+            background: #f1f5f9;
+        }
+
+        .attachment-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .attachment-file-icon {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--primary);
+        }
+
+        .attachment-file-icon svg { width: 26px; height: 30px; }
+        .attachment-file-icon span { font-size: 0.55rem; font-weight: 700; }
+
+        .attachment-details { flex: 1; min-width: 0; }
+        .attachment-name {
+            overflow-wrap: anywhere;
+            color: var(--text-main);
+            font-size: 0.92rem;
+            font-weight: 600;
+        }
+        .attachment-size { margin-top: 3px; color: var(--text-muted); font-size: 0.78rem; }
+
+        .attachment-download-button {
+            display: inline-flex;
+            flex: 0 0 auto;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 9px 13px;
+            border-radius: 8px;
+            background: var(--primary);
+            color: #ffffff;
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.2s ease;
+        }
+
+        .attachment-download-button:hover { background: var(--primary-hover); }
+        .attachment-download-button svg { width: 16px; height: 16px; }
 
         .code-header {
-            background: #1a202c;
-            padding: 10px 16px;
+            background: #eff6ff;
+            padding: 10px 14px;
             display: flex;
-            justify-content: flex-end;
+            justify-content: space-between;
             align-items: center;
-            border-bottom: 1px solid #4a5568;
+            gap: 12px;
+            border-bottom: 1px solid #bfdbfe;
         }
 
-        .copy-btn {
-            background: #4a5568;
-            color: #edf2f7;
+        .code-label {
+            color: #1e3a8a;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .code-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+        .copy-btn, .open-link-btn {
             border: none;
-            padding: 6px 14px;
-            border-radius: 6px;
+            padding: 8px 12px;
+            border-radius: 7px;
             font-size: 0.8rem;
-            font-weight: 500;
+            font-weight: 600;
             cursor: pointer;
-            display: flex;
+            display: inline-flex;
             align-items: center;
             gap: 6px;
-            transition: all 0.2s;
+            transition: background 0.2s, transform 0.1s;
         }
 
-        .copy-btn:hover { background: var(--accent); color: white; }
+        .copy-btn { background: #2563eb; color: #ffffff; }
+        .copy-btn:hover { background: #1d4ed8; }
+        .open-link-btn { background: #059669; color: #ffffff; }
+        .open-link-btn:hover { background: #047857; }
+        .open-link-btn:disabled { background: #94a3b8; color: #ffffff; cursor: not-allowed; }
 
         .code-content {
-            padding: 16px;
+            padding: 18px;
+            background: var(--code-bg);
             color: var(--code-text);
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.9rem;
             line-height: 1.5;
             overflow-x: auto;
-            white-space: pre;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+
+        @media (max-width: 520px) {
+            .code-header { align-items: flex-start; flex-direction: column; }
         }
 
         .modal {
@@ -187,6 +282,9 @@
             .header h1 { font-size: 1.4rem; }
             .step-card { padding: 18px; }
             .img-wrapper { max-width: 100%; }
+            .attachment-card { gap: 10px; padding: 10px; }
+            .attachment-thumbnail { flex-basis: 48px; width: 48px; height: 48px; }
+            .attachment-download-button { padding: 8px 10px; }
         }
     </style>
 </head>
@@ -324,6 +422,52 @@ dan kalau bisa dropdown yang muncul hanya storage yang belum di isi, yang sudah 
         </div>
     </div>
 
+    <div class="step-card">
+        <div class="step-header">
+            <div class="step-number">9</div>
+            <div class="step-title">terdapat penambahan AM baru yaitu mesin NILFISK pada compounding powder</div>
+        </div>
+        <div class="attachment-list" aria-label="File lampiran tutorial">
+            
+            <div class="attachment-card">
+                <div class="attachment-thumbnail"><div class="attachment-file-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M4 1.5h10l6 6V26.5H4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                                <path d="M14 1.5v6h6" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                            </svg>
+                            <span>PDF</span></div></div>
+                <div class="attachment-details">
+                    <div class="attachment-name" title="AM NILFISK NEW PAK PUJI (tgl 1-16).pdf">AM NILFISK NEW PAK PUJI (tgl 1-16).pdf</div>
+                    <div class="attachment-size">859.7 KB</div>
+                </div>
+                <a class="attachment-download-button" data-attachment="true" href="AM%20NILFISK%20NEW%20PAK%20PUJI%20(tgl%201-16).pdf" download="AM NILFISK NEW PAK PUJI (tgl 1-16).pdf">
+                    <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M10 2.5v9m0 0 3.5-3.5M10 11.5 6.5 8M3.5 13.5v3h13v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Download
+                </a>
+            </div>
+            <div class="attachment-card">
+                <div class="attachment-thumbnail"><div class="attachment-file-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M4 1.5h10l6 6V26.5H4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                                <path d="M14 1.5v6h6" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                            </svg>
+                            <span>PDF</span></div></div>
+                <div class="attachment-details">
+                    <div class="attachment-name" title="AM NILFISK NEW PAK PUJI (tgl 17-31) .pdf">AM NILFISK NEW PAK PUJI (tgl 17-31) .pdf</div>
+                    <div class="attachment-size">859.6 KB</div>
+                </div>
+                <a class="attachment-download-button" data-attachment="true" href="AM%20NILFISK%20NEW%20PAK%20PUJI%20(tgl%2017-31)%20.pdf" download="AM NILFISK NEW PAK PUJI (tgl 17-31) .pdf">
+                    <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M10 2.5v9m0 0 3.5-3.5M10 11.5 6.5 8M3.5 13.5v3h13v-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Download
+                </a>
+            </div>
+        </div>
+    </div>
+
     <div class="footer">
         &copy; 2026
     </div>
@@ -349,11 +493,27 @@ dan kalau bisa dropdown yang muncul hanya storage yang belum di isi, yang sudah 
             btn.style.backgroundColor = '#16a34a';
             setTimeout(() => {
                 btn.innerHTML = '📋 Copy Code';
-                btn.style.backgroundColor = '#4a5568';
+                btn.style.backgroundColor = '#2563eb';
             }, 2000);
         }).catch(err => {
             alert('Gagal menyalin teks: ' + err);
         });
+    }
+
+    function openCodeLink(elementId) {
+        const value = document.getElementById(elementId).innerText.trim();
+        let url;
+        try {
+            url = new URL(value);
+        } catch {
+            alert('Isi blok ini bukan URL HTTP/HTTPS yang valid.');
+            return;
+        }
+        if (url.protocol !== 'http:' && url.protocol !== 'https:') {
+            alert('Hanya link HTTP atau HTTPS yang dapat dibuka.');
+            return;
+        }
+        window.open(url.href, '_blank', 'noopener,noreferrer');
     }
 
     const modal = document.getElementById('imageModal');
